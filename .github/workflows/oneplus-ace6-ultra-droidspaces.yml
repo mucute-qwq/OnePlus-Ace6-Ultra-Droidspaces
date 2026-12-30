@@ -472,6 +472,10 @@ jobs:
             echo "正在启用 Droidspaces 容器支持..."
             cd kernel_workspace/common
 
+            # 应用 Kernel_6.12 gki 补丁
+            wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/Kernel_6.12.patch
+            patch -p1 -F 3 < Kernel_6.12.patch || true
+
             # 应用 OKI 补丁
             wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/SYSVIPC.patch
             patch -p1 -F 3 < SYSVIPC.patch || true
@@ -481,10 +485,6 @@ jobs:
 
             wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/pid_oplus_bsp_midas.patch
             patch -p1 -F 3 < pid_oplus_bsp_midas.patch || true
-            
-            # 应用 Kernel_6.12 gki 补丁
-            wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/Kernel_6.12.patch
-            patch -p1 -F 3 < Kernel_6.12.patch || true
             
             # 开启 Droidspaces 容器所需内核支持
             echo "CONFIG_PID_NS=y" >> ./arch/arm64/configs/gki_defconfig
