@@ -472,7 +472,7 @@ jobs:
             cd kernel_workspace/common
             # 应用 Kernel_6.12 gki 补丁
             wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/Kernel_6.12.patch
-            patch -p1 < Kernel_6.12.patch
+            patch -p1 -F 3 < Kernel_6.12.patch || true
             # 应用 Droidspaces 容器必须补丁
             wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/fix_sysvipc_kabi_a16-6.12.patch
             patch -p1 -F 3 < fix_sysvipc_kabi_a16-6.12.patch || true
@@ -487,7 +487,7 @@ jobs:
             patch -p1 -F 3 < ntsync_compat_${{ env.ANDROID_VERSION }}-${{ env.KERNEL_VERSION }}.patch || true
             # 应用 fix cgroup limit 补丁
             wget https://github.com/$GITHUB_REPOSITORY/raw/refs/heads/$GITHUB_REF_NAME/droidspaces_patch/fix_cgroup_limits_kabi_6.12.23.patch
-            patch -p1 < fix_cgroup_limits_kabi_6.12.23.patch
+            patch -p1 -F 3 < fix_cgroup_limits_kabi_6.12.23.patch || true
             # 开启 Droidspaces 容器所需内核支持
             echo "CONFIG_PID_NS=y" >> ./arch/arm64/configs/gki_defconfig
             echo "CONFIG_IPC_NS=y" >> ./arch/arm64/configs/gki_defconfig
