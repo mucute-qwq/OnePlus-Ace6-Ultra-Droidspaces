@@ -1,6 +1,12 @@
 # OnePlus-Ace6-Ultra-Droidspaces
 一加 Ace 6 至尊版（OnePlus Ace 6 Ultra | PMB110）适配 Droidspaces，在上游的基础上做了一些简化和改动。
 
+## KernelSU
+重新添加回了 Sukisu Nova 的支持
+
+## 扩展功能
+移除了 ZRAM 相关扩展功能，KPN-Next 模块（改用 Sukisu 内置），SUSFS（手动使用 ReSUSFS 模块替代）
+
 ## 内核选项配置更改
 + CONFIG_MACVLAN=y
 + CONFIG_CGROUP_PIDS=y
