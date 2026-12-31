@@ -128,7 +128,7 @@ jobs:
         id: ksu_version
         run: |
           # 进入内核工作目录
-          cd kernel_workspace/common
+          cd kernel_workspace
           if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
             echo "正在配置Sukisu Nova..."
             curl -LSs "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s main
@@ -150,6 +150,8 @@ jobs:
           echo "CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y" >> ./common/arch/arm64/configs/gki_defconfig
           # 禁用 defconfig 检查
           sed -i 's/check_defconfig//' ./common/build.config.gki
+          #跳过将uapi标准头安装到 usr/include 目录的不必要操作，节省编译时间
+          echo "CONFIG_HEADERS_INSTALL=n" >> ./common/arch/arm64/configs/gki_defconfig
           # 6.12内核Rust配置
           echo "CONFIG_RUST=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_ANDROID_BINDER_IPC_RUST=m" >> ./common/arch/arm64/configs/gki_defconfig
@@ -371,10 +373,10 @@ jobs:
           KCFLAGS+=" -Wno-error"
           KCFLAGS+=" -fno-stack-protector"
           KCFLAGS+=" -D__ANDROID_COMMON_KERNEL__"
-          if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
-             rm -rf drivers/kernelsu/include/uapi
-             cp -r KernelSU/uapi drivers/kernelsu/include
-          fi
+          # if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
+          #    rm -rf drivers/kernelsu/include/uapi
+          #    cp -r KernelSU/uapi drivers/kernelsu/include
+          # fi
           
           export KCFLAGS
           # 4. 配置其他工具及选项（非必须，防错冗余）
