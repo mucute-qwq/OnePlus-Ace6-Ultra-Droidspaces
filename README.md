@@ -5,7 +5,7 @@
 仅 BakaSU，上游 Sukisu Nova 由于某些原因无法通过编译，故不适配。
 
 ## 扩展功能
-移除了 ZRAM 相关扩展功能，KPN-Next 模块（改用 Sukisu 内置），SUSFS（手动使用 ReSUSFS 模块替代）。
+移除了一些扩展功能。
 
 ## 内核选项配置更改
 + CONFIG_MACVLAN=y
