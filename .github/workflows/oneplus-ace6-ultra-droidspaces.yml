@@ -128,11 +128,10 @@ jobs:
         id: ksu_version
         run: |
           # 进入内核工作目录
-          cd kernel_workspace
+          cd kernel_workspace/common
           if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
             echo "正在配置Sukisu Nova..."
             curl -LSs "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s main
-            
           else
             echo "已选择无内置KernelSU模式，跳过KernelSU配置..."
           fi
@@ -372,10 +371,10 @@ jobs:
           KCFLAGS+=" -Wno-error"
           KCFLAGS+=" -fno-stack-protector"
           KCFLAGS+=" -D__ANDROID_COMMON_KERNEL__"
-          if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
-             rm -rf drivers/kernelsu/include/uapi
-             cp -r ../uapi drivers/kernelsu/include
-          fi
+          # if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
+          #    rm -rf drivers/kernelsu/include/uapi
+          #    cp -r ../KernelSU/uapi drivers/kernelsu/include
+          # fi
           
           export KCFLAGS
           # 4. 配置其他工具及选项（非必须，防错冗余）
