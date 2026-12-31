@@ -296,6 +296,13 @@ jobs:
             echo "已选择无内置KernelSU模式，跳过KernelSU配置..."
           fi
 
+      - name: 应用KPM并修补内核
+        if: inputs.kpm_enable
+        run: |
+          echo "正在应用KPM..."
+          cd kernel_workspace
+          echo "CONFIG_KPM=y" >> ./common/arch/arm64/configs/gki_defconfig
+
       - name: 应用 KernelSU & SUSFS 补丁
         if: inputs.susfs_enable
         run: |
