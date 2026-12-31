@@ -11,12 +11,12 @@ on:
   workflow_dispatch:
     inputs:
       ksu_type:
-        description: KernelSU分支(SukiSU Nova/BakaSU/KernelSU Next/KSU(原版)/无内置KSU, 默认 Sukisu Nova)
+        description: KernelSU分支
         required: true
         type: choice
-        default: sukisu
+        default: bakasu
         options:
-          - 'sukisu'
+          - 'bakasu'
           - 'none'
       kpm_enable:
         description: 是否开启 kpm
@@ -129,9 +129,16 @@ jobs:
         run: |
           # 进入内核工作目录
           cd kernel_workspace
-          if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
-            echo "正在配置Sukisu Nova..."
-            curl -LSs "https://git.nya.shirkneko.top:20003/shirkneko/SukiSU/raw/branch/main/kernel/setup.sh" | bash -s main
+          if [[ ${{ github.event.inputs.ksu_type }} == "bakasu" ]]; then
+            echo "正在配置BakaSU..."
+            curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/refs/heads/main/kernel/setup.sh" | bash -s main
+            echo 'CONFIG_KSU_FULL_NAME_FORMAT="%TAG_NAME%-%COMMIT_SHA%@cctv18"' >> ./common/arch/arm64/configs/gki_defconfig
+            cd ./KernelSU
+            # 生成自定义版本号（基于提交计数）, 失败时使用 114514
+            KSU_VERSION=$(expr $(git rev-list --count main) + 30700 2>/dev/null || echo 114514)
+            # 存储版本号到 GitHub 环境变量
+            echo "KSUVER=$KSU_VERSION" >> $GITHUB_ENV
+            echo "ksuver=$KSU_VERSION" >> $GITHUB_OUTPUT
           else
             echo "已选择无内置KernelSU模式，跳过KernelSU配置..."
           fi
@@ -139,10 +146,8 @@ jobs:
       - name: 添加 KSU & 其他配置项
         run: |
           cd kernel_workspace
-          # 添加 Sukisu Nova 配置
+          # 添加 BakaSU 配置
           echo "CONFIG_KSU=y" >> ./common/arch/arm64/configs/gki_defconfig
-          echo "CONFIG_KPROBES=y" >> ./common/arch/arm64/configs/gki_defconfig
-          echo "CONFIG_EXT4_FS=y" >> ./common/arch/arm64/configs/gki_defconfig
           # 添加对 Mountify (backslashxx/mountify) 模块的支持
           echo "CONFIG_TMPFS_XATTR=y" >> ./common/arch/arm64/configs/gki_defconfig
           echo "CONFIG_TMPFS_POSIX_ACL=y" >> ./common/arch/arm64/configs/gki_defconfig
@@ -373,10 +378,6 @@ jobs:
           KCFLAGS+=" -Wno-error"
           KCFLAGS+=" -fno-stack-protector"
           KCFLAGS+=" -D__ANDROID_COMMON_KERNEL__"
-          # if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
-          #    rm -rf drivers/kernelsu/include/uapi
-          #    cp -r KernelSU/uapi drivers/kernelsu/include
-          # fi
           
           export KCFLAGS
           # 4. 配置其他工具及选项（非必须，防错冗余）
@@ -415,8 +416,8 @@ jobs:
             echo "未找到内核镜像文件，构建可能出错"
             exit 1
           fi
-          if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
-            KSU_TYPENAME="SukiSU"
+          if [[ ${{ github.event.inputs.ksu_type }} == "bakasu" ]]; then
+            KSU_TYPENAME="BakaSU"
           else
             KSU_TYPENAME="none"
           fi
