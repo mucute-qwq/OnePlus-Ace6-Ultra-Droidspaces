@@ -371,10 +371,11 @@ jobs:
           KCFLAGS+=" -Wno-error"
           KCFLAGS+=" -fno-stack-protector"
           KCFLAGS+=" -D__ANDROID_COMMON_KERNEL__"
-          # if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
-          #    rm -rf drivers/kernelsu/include/uapi
-          #    cp -r ../KernelSU/uapi drivers/kernelsu/include
-          # fi
+          if [[ ${{ github.event.inputs.ksu_type }} == "sukisu" ]]; then
+             rm -rf drivers/kernelsu/include/uapi
+             cp -r KernelSU/uapi drivers/kernelsu/include
+             KCFLAGS+=" -I$WORKDIR/kernel_workspace/common/drivers/kernelsu/include"
+          fi
           
           export KCFLAGS
           # 4. 配置其他工具及选项（非必须，防错冗余）
