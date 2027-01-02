@@ -183,7 +183,7 @@ jobs:
           patch -p1 -F 3 < ../../droidspaces_patch/fix_oplus_bsp_midas.patch || true
           patch -p1 -F 3 < ../../droidspaces_patch/ddl_hit_hook.patch || true
           patch -p1 -F 3 < ../../droidspaces_patch/ntsync_compat_${{ env.ANDROID_VERSION }}-${{ env.KERNEL_VERSION }}.patch || true
-          patch -p1 -F 3 < ../../droidspaces_patch/fix_cgroup_limits_kabi_6.12.23.patch || true
+          # patch -p1 -F 3 < ../../droidspaces_patch/fix_cgroup_limits_kabi_6.12.23.patch || true
           
           echo "CONFIG_PID_NS=y" >> ./arch/arm64/configs/gki_defconfig
           echo "CONFIG_IPC_NS=y" >> ./arch/arm64/configs/gki_defconfig
@@ -196,8 +196,10 @@ jobs:
           echo "CONFIG_NETFILTER_XT_TARGET_LOG=y" >> ./arch/arm64/configs/gki_defconfig
           echo "CONFIG_NETFILTER_XT_MATCH_RECENT=y" >> ./arch/arm64/configs/gki_defconfig
           echo "CONFIG_MACVLAN=y" >> ./arch/arm64/configs/gki_defconfig
+          
           echo "CONFIG_CGROUP_PIDS=y" >> ./arch/arm64/configs/gki_defconfig
           echo "CONFIG_CFS_BANDWIDTH=y" >> ./arch/arm64/configs/gki_defconfig
+          
           echo "CONFIG_NTSYNC=y" >> ./arch/arm64/configs/gki_defconfig
           echo "CONFIG_BT_HCIVHCI=y" >> ./arch/arm64/configs/gki_defconfig
           echo "CONFIG_STATIC_USERMODEHELPER=n" >> ./arch/arm64/configs/gki_defconfig
