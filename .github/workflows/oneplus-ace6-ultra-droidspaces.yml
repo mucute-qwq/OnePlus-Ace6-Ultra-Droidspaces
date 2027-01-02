@@ -179,12 +179,11 @@ jobs:
           echo "正在启用 Droidspaces 容器支持..."
           cd kernel_workspace/common
 
-          cp ../../version.c kernel/module
-          
           patch -p1 -F 3 < ../../droidspaces_patch/fix_sysvipc_kabi_a16-6.12.patch || true
           patch -p1 -F 3 < ../../droidspaces_patch/fix_oplus_bsp_midas.patch || true
           patch -p1 -F 3 < ../../droidspaces_patch/ddl_hit_hook.patch || true
           patch -p1 -F 3 < ../../droidspaces_patch/ntsync_compat_${{ env.ANDROID_VERSION }}-${{ env.KERNEL_VERSION }}.patch || true
+          patch -p1 -F 3 < ../../droidspaces_patch/kernel_6.12.69.patch || true
           # patch -p1 -F 3 < ../../droidspaces_patch/fix_cgroup_limits_kabi_6.12.23.patch || true
           
           echo "CONFIG_PID_NS=y" >> ./arch/arm64/configs/gki_defconfig
