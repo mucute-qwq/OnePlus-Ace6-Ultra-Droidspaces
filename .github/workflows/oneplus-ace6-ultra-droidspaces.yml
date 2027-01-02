@@ -178,6 +178,8 @@ jobs:
         run: |
           echo "正在启用 Droidspaces 容器支持..."
           cd kernel_workspace/common
+
+          cp ../../version.c kernel/module
           
           patch -p1 -F 3 < ../../droidspaces_patch/fix_sysvipc_kabi_a16-6.12.patch || true
           patch -p1 -F 3 < ../../droidspaces_patch/fix_oplus_bsp_midas.patch || true
